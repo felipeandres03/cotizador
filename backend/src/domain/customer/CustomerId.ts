@@ -1,11 +1,12 @@
 import { EntityPrefix } from "../shared/EntityPrefix.js";
+import { InvalidInputError } from "../shared/Errors.js";
 
 export class CustomerId {
   private readonly prefix = EntityPrefix.CUSTOMER;
   private readonly id: string;
   constructor(id: string) {
     if (!this.validateId(id)) {
-      throw new Error("Invalid Customer ID");
+      throw new InvalidInputError("El identificador del cliente no es válido");
     }
     this.id = id;
   }

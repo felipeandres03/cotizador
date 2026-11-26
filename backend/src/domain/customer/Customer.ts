@@ -4,6 +4,7 @@ import { Email } from "./Email.js";
 import { Address, type AddressData } from "./Address.js";
 import { PhoneNumber, type PhoneNumberData } from "./PhoneNumber.js";
 import { Nit } from "./Nit.js";
+import { InvalidInputError } from "../shared/Errors.js";
 
 interface CustomerData {
   id: string;
@@ -32,8 +33,10 @@ export class Customer {
     phoneNumber: PhoneNumber,
     nit?: Nit | undefined,
   ) {
-    if (!this.validateName(name)) {
-      throw new Error("Invalid customer data");
+    if (typeof name !== "string" || !this.validateName(name)) {
+      throw new InvalidInputError(
+        "Nombre inválido. Asegúrese de que el nombre contenga solo letras y espacios.",
+      );
     }
     this.id = id;
     this.identification = identification;

@@ -1,3 +1,5 @@
+import { InvalidInputError } from "../shared/Errors.js";
+
 export interface PhoneNumberData {
   countryCode: string;
   number: string;
@@ -12,7 +14,9 @@ export class PhoneNumber {
       !this.isValidCountryCode(countryCode) ||
       !this.isValidPhoneNumber(number)
     ) {
-      throw new Error("Invalid phone number or country code");
+      throw new InvalidInputError(
+        "Número de teléfono inválido. Asegúrese de que el código de país y el número sean correctos.",
+      );
     }
 
     this.countryCode = countryCode;

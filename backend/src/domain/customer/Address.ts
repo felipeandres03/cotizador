@@ -1,3 +1,5 @@
+import { InvalidInputError } from "../shared/Errors.js";
+
 export interface AddressData {
   city: string;
   neighborhood: string;
@@ -15,7 +17,9 @@ export class Address {
     const cleanStreet = street.trim();
 
     if (!this.validateAddress(cleanCity, cleanNeighborhood, cleanStreet)) {
-      throw new Error("Invalid address");
+      throw new InvalidInputError(
+        "Dirección inválida. Asegúrese de que la ciudad, el vecindario y la calle sean correctos.",
+      );
     }
     this.city = cleanCity;
     this.neighborhood = cleanNeighborhood;

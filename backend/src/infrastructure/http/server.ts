@@ -8,6 +8,8 @@ import { CreateCustomer } from "../../application/customer/CreateCustomer.js";
 
 import { CreateCustomerController } from "./controllers/CreateCustomerController.js";
 import { CreateCustomerRoutes } from "./routes/CustomerRoutes.js";
+import { ErrorHandler } from "./middlewares/ErrorHandler.js";
+import { notFoundHandler } from "./middlewares/NotFoundHandler.js";
 
 const app = express();
 
@@ -30,6 +32,10 @@ const createCustomerController = new CreateCustomerController(createCustomer);
 const customerRoutes = CreateCustomerRoutes(createCustomerController);
 
 app.use(customerRoutes);
+
+app.use(notFoundHandler);
+
+app.use(ErrorHandler());
 
 const PORT = Number(process.env.PORT ?? 3000);
 

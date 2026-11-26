@@ -6,7 +6,7 @@ export function CreateCustomerRoutes(
 ): Router {
   const router = Router();
 
-  router.post("/customer", controller.handle.bind(controller));
+  router.post("/customer", controller.handleCreateCustomer.bind(controller));
 
   return router;
 }

@@ -1,3 +1,5 @@
+import { InvalidInputError } from "../shared/Errors.js";
+
 export class Nit {
   private readonly digits: string;
   private readonly verificationDigit: string;
@@ -7,7 +9,9 @@ export class Nit {
       !this.validateDigitsFormat(digits, verificationDigit) ||
       !this.validateVerificationDigit(digits, verificationDigit)
     ) {
-      throw new Error("Invalid NIT: Digits or verification digit is invalid.");
+      throw new InvalidInputError(
+        "Nit inválido. Asegúrese de que los dígitos y el dígito verificador sean correctos.",
+      );
     }
     this.digits = digits;
     this.verificationDigit = verificationDigit;

@@ -1,3 +1,5 @@
+import { InvalidInputError } from "../shared/Errors.js";
+
 export class Identification {
   private readonly value: string;
 
@@ -7,7 +9,9 @@ export class Identification {
       value.length < 3 ||
       value.length > 10
     ) {
-      throw new Error("Invalid identification");
+      throw new InvalidInputError(
+        "Identificación inválida. Asegúrese de que sea un número válido.",
+      );
     }
 
     this.value = value;
