@@ -7,6 +7,7 @@ import { Identification } from "../../domain/customer/Identification.js";
 import { Nit } from "../../domain/customer/Nit.js";
 import { PhoneNumber } from "../../domain/customer/PhoneNumber.js";
 import { type IdGenerator } from "../shared/ports/IdGenerator.js";
+import { CustomerAlreadyExistsError } from "../../domain/customer/Errors.js";
 
 interface CreateCustomerInput {
   name: string;
@@ -52,6 +53,13 @@ export class CreateCustomer {
     const nit = input.nit
       ? new Nit(input.nit.digits, input.nit.verificationDigit)
       : undefined;
+
+    const customerExists =
+      await this.customerRepository.existsByIdentification(identification);
+
+    if (customerExists) {
+      throw new CustomerAlreadyExistsError(identification.getValue());
+    }
 
     const customerId = this.idGenerator.generate();
 
