@@ -7,9 +7,11 @@ import { InMemoryCustomerRepository } from "../adapters/customer/InMemoryCustome
 import { CreateCustomer } from "../../application/customer/CreateCustomer.js";
 
 import { CreateCustomerController } from "./controllers/CreateCustomerController.js";
-import { CreateCustomerRoutes } from "./routes/CustomerRoutes.js";
+import { SearchCustomers } from "../../application/customer/SearchCustomers.js";
+import { CustomerRoutes } from "./routes/CustomerRoutes.js";
 import { ErrorHandler } from "./middlewares/ErrorHandler.js";
 import { notFoundHandler } from "./middlewares/NotFoundHandler.js";
+import { SearchCustomersController } from "./controllers/SearchCustomersController.js";
 
 const app = express();
 
@@ -26,10 +28,17 @@ const idGenerator = new RandomIdGenerator();
 const customerRepository = new InMemoryCustomerRepository();
 
 const createCustomer = new CreateCustomer(customerRepository, idGenerator);
+const searchCustomers = new SearchCustomers(customerRepository);
 
 const createCustomerController = new CreateCustomerController(createCustomer);
+const searchCustomersController = new SearchCustomersController(
+  searchCustomers,
+);
 
-const customerRoutes = CreateCustomerRoutes(createCustomerController);
+const customerRoutes = CustomerRoutes(
+  createCustomerController,
+  searchCustomersController,
+);
 
 app.use(customerRoutes);
 
