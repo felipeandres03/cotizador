@@ -1,108 +1,91 @@
+/* ── Sistema de diseño Cotizador ─────────────────────────────
+   Elegante y cálido: marfil, arena, superficies blanco cálido,
+   acentos madera. */
 :root {
-  --color-bg: #f7f7f8;
-  --color-card: #ffffff;
-  --color-border: #dcdce2;
-  --color-text: #1c1c22;
-  --color-muted: #6b6b76;
-  --color-accent: #3454d1;
-  --color-error: #c0392b;
-  --radius: 10px;
+  --marfil: #faf6ef;
+  --arena: #f2e9db;
+  --arena-profunda: #e8dcc8;
+  --superficie: #fffdf8;
+  --superficie-alt: #fdf9f1;
+
+  --madera-900: #4e342e;
+  --madera-700: #795548;
+  --madera-600: #8d6e63;
+  --madera-500: #a1887f;
+  --madera-200: #d7c4b2;
+  --madera-100: #efe3d5;
+
+  --texto: #3b2d24;
+  --texto-suave: #8a7a6d;
+
+  --exito: #4d7c5c;
+  --exito-fondo: #ecf3ee;
+  --error: #a94438;
+  --error-fondo: #f9eae7;
+  --aviso: #9c7a2e;
+  --aviso-fondo: #faf3e0;
+
+  --borde: #e9ded0;
+  --borde-fuerte: #d9c9b4;
+
+  --radio: 14px;
+  --radio-sm: 9px;
+  --sombra: 0 1px 2px rgba(78, 52, 46, 0.06),
+    0 6px 18px rgba(78, 52, 46, 0.07);
+  --sombra-suave: 0 1px 3px rgba(78, 52, 46, 0.07);
+
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue",
+    sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--marfil);
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
   min-height: 100vh;
-  padding: 24px;
 }
 
-form {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: 32px;
-  width: 100%;
-  max-width: 400px;
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--madera-900);
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
-h1 {
-  font-size: 1.4rem;
-  margin: 0 0 6px;
+a {
+  color: var(--madera-700);
 }
 
-p.subtitle {
-  color: var(--color-muted);
-  margin: 0 0 24px;
-  font-size: 0.9rem;
-}
-
-label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.field {
-  margin-bottom: 18px;
-}
-
-input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background: var(--color-bg);
-  color: var(--color-text);
-}
-
-input:focus {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
-  background: var(--color-card);
-}
-
-input.invalid {
-  border-color: var(--color-error);
-}
-
-.error-msg {
-  color: var(--color-error);
-  font-size: 0.78rem;
-  margin-top: 4px;
-  min-height: 1em;
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  background: var(--color-accent);
-  color: white;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 6px;
+  font-family: inherit;
 }
 
-button:hover {
-  opacity: 0.92;
-}
-
-#success-msg {
-  display: none;
-  text-align: center;
-  color: #1c1c22;
+::selection {
+  background: var(--madera-200);
 }
