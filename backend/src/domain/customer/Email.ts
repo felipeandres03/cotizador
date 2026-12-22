@@ -5,7 +5,7 @@ export class Email {
   constructor(value: string) {
     if (!this.isValueEmail(value)) {
       throw new InvalidInputError(
-        `El correo electrónico no tiene un formato válido"`,
+        `El correo electrónico no tiene un formato válido`,
       );
     }
 

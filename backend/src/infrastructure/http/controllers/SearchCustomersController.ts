@@ -5,11 +5,9 @@ function firstStringParam(value: unknown): string | undefined {
   if (typeof value === "string") {
     return value;
   }
-
   if (Array.isArray(value) && typeof value[0] === "string") {
     return value[0];
   }
-
   return undefined;
 }
 
@@ -24,7 +22,6 @@ export class SearchCustomersController {
       identification,
       name,
     });
-
     res
       .status(200)
       .json({ customers: customers.map((customer) => customer.getValue()) });

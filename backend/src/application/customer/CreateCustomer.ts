@@ -9,7 +9,7 @@ import { PhoneNumber } from "../../domain/customer/PhoneNumber.js";
 import { type IdGenerator } from "../shared/ports/IdGenerator.js";
 import { CustomerAlreadyExistsError } from "../../domain/customer/Errors.js";
 
-interface CreateCustomerInput {
+export interface CreateCustomerInput {
   name: string;
   email: string;
   identification: string;
@@ -22,10 +22,12 @@ interface CreateCustomerInput {
     countryCode: string;
     number: string;
   };
-  nit?: {
-    digits: string;
-    verificationDigit: string;
-  };
+  nit?:
+    | {
+        digits: string;
+        verificationDigit: string;
+      }
+    | undefined;
 }
 
 export class CreateCustomer {

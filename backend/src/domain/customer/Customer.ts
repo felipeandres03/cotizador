@@ -63,8 +63,8 @@ export class Customer {
     this.phoneNumber = newPhoneNumber;
   }
 
-  addNit(digits: string, verificationDigit: string): void {
-    this.nit = new Nit(digits, verificationDigit);
+  changeNit(newNit: Nit): void {
+    this.nit = newNit;
   }
 
   removeNit(): void {

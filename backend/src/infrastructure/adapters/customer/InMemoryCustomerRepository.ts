@@ -3,13 +3,22 @@ import {
   type CustomerSearchCriteria,
 } from "../../../application/customer/ports/CustomerRepository.js";
 import type { Customer } from "../../../domain/customer/Customer.js";
+import type { CustomerId } from "../../../domain/customer/CustomerId.js";
 import { Identification } from "../../../domain/customer/Identification.js";
 
 export class InMemoryCustomerRepository implements CustomerRepository {
   private customers: Customer[] = [];
 
   async save(customer: Customer): Promise<void> {
-    this.customers.push(customer);
+    const targetId = customer.getValue().id;
+    const existCustomerIndex = this.customers.findIndex(
+      (customer) => customer.getValue().id === targetId,
+    );
+    if (existCustomerIndex !== -1) {
+      this.customers[existCustomerIndex] = customer;
+    } else {
+      this.customers.push(customer);
+    }
   }
 
   async existsByIdentification(
@@ -46,5 +55,13 @@ export class InMemoryCustomerRepository implements CustomerRepository {
         return matchesIdentification && matchesName;
       })
       .sort((a, b) => a.getValue().name.localeCompare(b.getValue().name));
+  }
+
+  async getById(id: CustomerId): Promise<Customer | null> {
+    const targetId = id.getValue();
+    const customer = this.customers.find(
+      (customer) => customer.getValue().id === targetId,
+    );
+    return customer ?? null;
   }
 }

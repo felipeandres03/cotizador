@@ -8,14 +8,14 @@ import { DomainError } from "../../../domain/shared/Errors.js";
 
 const errorStatusMap: Record<string, number> = {
   INVALID_INPUT: 400,
-  NOT_FOUND: 404,
+  CUSTOMER_NOT_FOUND: 404,
   INTERNAL_ERROR: 500,
   CUSTOMER_ALREADY_EXISTS: 409,
 };
 
 const httpStatusCodes: Record<number, string> = {
   400: "CLIENT_ERROR",
-  404: "NOT_FOUND",
+  404: "ROUTE_NOT_FOUND",
 };
 
 type NormalizedError = {

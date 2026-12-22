@@ -9,3 +9,10 @@ export class CustomerAlreadyExistsError extends DomainError {
     this.name = "CustomerAlreadyExistsError";
   }
 }
+
+export class CustomerNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("CUSTOMER_NOT_FOUND", `El cliente con id ${id} no existe.`);
+    this.name = "CustomerNotFoundError";
+  }
+}
