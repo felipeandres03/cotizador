@@ -4,6 +4,18 @@ import {
   type customer as CustomerPayload,
 } from "../../services/customers";
 import { mensajeDeError } from "./mensajesError";
+import {
+  acumularErrores,
+  validarBarrio,
+  validarCalle,
+  validarCiudad,
+  validarEmail,
+  validarIdentificacion,
+  validarNitDigitos,
+  validarNitDigitoVerificador,
+  validarNombre,
+  validarTelefono,
+} from "./validacionCampos";
 import type { ClienteRegistrado, CreateCustomerResponse } from "./types";
 
 interface ClientFormProps {
@@ -38,34 +50,23 @@ type FieldErrors = Partial<Record<keyof FormState, string>>;
 
 /** Espejo de las validaciones del backend (domain/customer/*) para evitar envíos inútiles. */
 function validate(form: FormState): FieldErrors {
-  const errors: FieldErrors = {};
-
-  if (!form.name.trim()) errors.name = "El nombre es obligatorio";
-  else if (!/^[\p{L}\s]+$/u.test(form.name.trim()))
-    errors.name = "Solo letras y espacios";
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-    errors.email = "Correo electrónico inválido";
-
-  if (!/^\d+$/.test(form.identification) || form.identification.length < 3 || form.identification.length > 10)
-    errors.identification = "Solo dígitos, entre 3 y 10";
-
-  if (!/^[\p{L}\s]+$/u.test(form.city.trim())) errors.city = "Solo letras y espacios";
-  if (!/^[\p{L}\d\s]+$/u.test(form.neighborhood.trim()))
-    errors.neighborhood = "Letras, números y espacios";
-  if (!/^[\p{L}\d\s#.,-]+$/u.test(form.street.trim()))
-    errors.street = "Caracteres no permitidos en la calle";
-
-  if (!/^\d{10}$/.test(form.phone)) errors.phone = "Debe tener 10 dígitos";
-
-  if (form.nitDigits) {
-    if (!/^\d{9}$/.test(form.nitDigits))
-      errors.nitDigits = "El NIT debe tener 9 dígitos";
-    if (!/^\d$/.test(form.nitVerificationDigit))
-      errors.nitVerificationDigit = "Un dígito";
-  }
-
-  return errors;
+  return acumularErrores<keyof FormState>([
+    ["name", () => validarNombre(form.name)],
+    ["email", () => validarEmail(form.email)],
+    ["identification", () => validarIdentificacion(form.identification)],
+    ["city", () => validarCiudad(form.city)],
+    ["neighborhood", () => validarBarrio(form.neighborhood)],
+    ["street", () => validarCalle(form.street)],
+    ["phone", () => validarTelefono(form.phone)],
+    ["nitDigits", () => validarNitDigitos(form.nitDigits)],
+    [
+      "nitVerificationDigit",
+      () =>
+        form.nitDigits
+          ? validarNitDigitoVerificador(form.nitVerificationDigit)
+          : undefined,
+    ],
+  ]);
 }
 
 function ClientForm({ onCreated }: ClientFormProps) {

@@ -1,7 +1,7 @@
-import type { ViewId } from "../App";
+import { useLocation, useNavigate } from "react-router-dom";
 
 interface NavItem {
-  id: ViewId;
+  path: string;
   label: string;
   pendiente?: boolean;
   icono: React.ReactNode;
@@ -25,21 +25,21 @@ const Icon = ({ d }: { d: string }) => (
 
 const NAV_ITEMS: NavItem[] = [
   {
-    id: "dashboard",
+    path: "/",
     label: "Dashboard",
     icono: (
       <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
     ),
   },
   {
-    id: "clientes",
+    path: "/customers",
     label: "Clientes",
     icono: (
       <Icon d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
     ),
   },
   {
-    id: "cotizaciones",
+    path: "/cotizaciones",
     label: "Cotizaciones",
     pendiente: true,
     icono: (
@@ -47,19 +47,19 @@ const NAV_ITEMS: NavItem[] = [
     ),
   },
   {
-    id: "productos",
+    path: "/productos",
     label: "Productos y servicios",
     pendiente: true,
     icono: <Icon d="M21 8l-9-5-9 5v8l9 5 9-5zM3.3 7.9L12 12.8l8.7-4.9M12 22.1V12.8" />,
   },
   {
-    id: "pedidos",
+    path: "/pedidos",
     label: "Pedidos",
     pendiente: true,
     icono: <Icon d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />,
   },
   {
-    id: "configuracion",
+    path: "/configuracion",
     label: "Configuración",
     pendiente: true,
     icono: (
@@ -68,12 +68,13 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-interface SidebarProps {
-  vista: ViewId;
-  onNavegar: (vista: ViewId) => void;
-}
+function Sidebar() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
-function Sidebar({ vista, onNavegar }: SidebarProps) {
+  const estaActivo = (path: string) =>
+    path === "/" ? pathname === "/" : pathname.startsWith(path);
+
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -85,19 +86,22 @@ function Sidebar({ vista, onNavegar }: SidebarProps) {
       </div>
 
       <nav className="sidebar-nav" aria-label="Navegación principal">
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`nav-item${vista === item.id ? " active" : ""}`}
-            onClick={() => onNavegar(item.id)}
-            aria-current={vista === item.id ? "page" : undefined}
-          >
-            {item.icono}
-            <span>{item.label}</span>
-            {item.pendiente && <span className="nav-badge">Pronto</span>}
-          </button>
-        ))}
+        {NAV_ITEMS.map((item) => {
+          const activo = estaActivo(item.path);
+          return (
+            <button
+              key={item.path}
+              type="button"
+              className={`nav-item${activo ? " active" : ""}`}
+              onClick={() => navigate(item.path)}
+              aria-current={activo ? "page" : undefined}
+            >
+              {item.icono}
+              <span>{item.label}</span>
+              {item.pendiente && <span className="nav-badge">Pronto</span>}
+            </button>
+          );
+        })}
       </nav>
 
       <div className="sidebar-footer">Cotizador · v0.1</div>

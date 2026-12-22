@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import ClientForm from "./ClientForm";
 import { searchCustomers } from "../../services/customers";
 import { mensajeDeError } from "./mensajesError";
@@ -198,7 +199,9 @@ function ClientesPage({ clientesSesion, onRegistrarCliente }: ClientesPageProps)
                   {lista.map((c) => (
                     <tr key={c.id}>
                       <td>
-                        <div className="client-name">{c.name}</div>
+                        <Link className="client-link" to={`/customers/${c.id}`}>
+                          <div className="client-name">{c.name}</div>
+                        </Link>
                         <div className="client-muted">{c.id}</div>
                       </td>
                       <td>{c.identification}</td>

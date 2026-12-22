@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/dashboard/Dashboard";
 import ClientesPage from "./components/clients/ClientesPage";
+import CustomerDetailPage from "./components/clients/CustomerDetailPage";
 import PendingModule from "./components/PendingModule";
 import type { ClienteRegistrado } from "./components/clients/types";
 import "./App.css";
@@ -13,6 +15,15 @@ export type ViewId =
   | "productos"
   | "pedidos"
   | "configuracion";
+
+const RUTAS: Record<ViewId, string> = {
+  dashboard: "/",
+  clientes: "/customers",
+  cotizaciones: "/cotizaciones",
+  productos: "/productos",
+  pedidos: "/pedidos",
+  configuracion: "/configuracion",
+};
 
 const MODULOS_PENDIENTES: Record<string, { titulo: string; descripcion: string }> = {
   cotizaciones: {
@@ -34,43 +45,65 @@ const MODULOS_PENDIENTES: Record<string, { titulo: string; descripcion: string }
 };
 
 function App() {
-  const [vista, setVista] = useState<ViewId>("dashboard");
+  const navigate = useNavigate();
   const [clientesSesion, setClientesSesion] = useState<ClienteRegistrado[]>([]);
 
   const registrarCliente = (cliente: ClienteRegistrado) => {
     setClientesSesion((prev) => [...prev, cliente]);
   };
 
-  let contenido: React.ReactNode;
+  const actualizarCliente = (cliente: ClienteRegistrado) => {
+    setClientesSesion((prev) =>
+      prev.map((c) => (c.id === cliente.id ? cliente : c)),
+    );
+  };
 
-  switch (vista) {
-    case "dashboard":
-      contenido = (
-        <Dashboard onNavegar={setVista} clientesSesion={clientesSesion.length} />
-      );
-      break;
-    case "clientes":
-      contenido = (
-        <ClientesPage
-          clientesSesion={clientesSesion}
-          onRegistrarCliente={registrarCliente}
-        />
-      );
-      break;
-    default: {
-      const modulo = MODULOS_PENDIENTES[vista];
-      contenido = modulo ? (
-        <PendingModule titulo={modulo.titulo} descripcion={modulo.descripcion} />
-      ) : null;
-    }
-  }
+  const navegar = (vista: ViewId) => navigate(RUTAS[vista]);
 
   return (
     <div className="app-shell">
-      <Sidebar vista={vista} onNavegar={setVista} />
+      <Sidebar />
       <div className="app-main">
         <main className="app-content" id="contenido">
-          {contenido}
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Dashboard
+                  onNavegar={navegar}
+                  clientesSesion={clientesSesion.length}
+                />
+              }
+            />
+            <Route
+              path="/customers"
+              element={
+                <ClientesPage
+                  clientesSesion={clientesSesion}
+                  onRegistrarCliente={registrarCliente}
+                />
+              }
+            />
+            <Route
+              path="/customers/:id"
+              element={
+                <CustomerDetailPage onActualizarCliente={actualizarCliente} />
+              }
+            />
+            {Object.entries(MODULOS_PENDIENTES).map(([path, modulo]) => (
+              <Route
+                key={path}
+                path={`/${path}`}
+                element={
+                  <PendingModule
+                    titulo={modulo.titulo}
+                    descripcion={modulo.descripcion}
+                  />
+                }
+              />
+            ))}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </main>
       </div>
     </div>
